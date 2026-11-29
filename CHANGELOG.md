@@ -3,6 +3,7 @@
 Each version is tagged in git, and the tags are listed under the repo's Tags on GitHub. Play any version at https://divyasusarla.github.io/word-path-lab/versions/
 
 ## Unreleased
+- **Checks run on Ubuntu 24.04 again:** GitHub moved its default machines to Ubuntu 26.04 in November 2026, where the Safari-engine check's tool (Playwright 1.48) can't install, so that check failed on every pull request before running a test. Pinned until Playwright is upgraded.
 
 ## v4.1 — 2026-10-04 (fixes during the first group test)
 Fixes from the v4.0 run-through, sent to testers mid-test. Feedback dated before this was on v4.0.

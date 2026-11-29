@@ -18,7 +18,9 @@ concurrency:
 jobs:
   checks:
     name: Checks
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04 (2026-11), where Playwright 1.48 can't install its browsers' system
+    # packages. Unpin once Playwright is upgraded (BACKLOG: CI upkeep).
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -48,7 +50,7 @@ jobs:
   checks-webkit:
     name: Checks (Safari engine)
     # Required to merge (branch protection), alongside Checks. Green on every run since 2026-10-03.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
