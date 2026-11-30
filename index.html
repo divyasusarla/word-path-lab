@@ -3,14 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Word Path (lab)</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%237B61FF'/%3E%3Ccircle cx='50' cy='50' r='24' fill='%23FFC23C'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="vendor/fredoka/fredoka.css">
-<link rel="stylesheet" href="vendor/lucide/lucide.css">
-<link rel="stylesheet" href="styles.css?v=dev">
+<meta name="robots" content="noindex">
+<title>Word Path has moved</title>
+<!-- Word Path moved to Learning Labs on 2026-11-29. This page is both index.html and 404.html, so every old
+     address (the game, test links, the recorder, the checklist, past versions) lands here and goes on to the same
+     place under learning-labs/word-path/, keeping anything after ? or #. Saved progress comes along by itself:
+     both addresses are on divyasusarla.github.io, and the browser keeps saved data per site. -->
+<script>
+// FORWARD-START
+function forwardTarget(href) {
+  var NEW = 'https://divyasusarla.github.io/learning-labs/';
+  var u = new URL(href), at = u.pathname.indexOf('/word-path-lab/');
+  var rest = at >= 0 ? u.pathname.slice(at + '/word-path-lab/'.length) : '';
+  if (rest === 'index.html') rest = '';
+  // The Learning Labs research documents briefly lived in word-path-lab/learning-labs/; they're at the top now
+  var to = rest.indexOf('learning-labs/') === 0 ? NEW + rest.slice('learning-labs/'.length) : NEW + 'word-path/' + rest;
+  return to + u.search + u.hash;
+}
+// FORWARD-END
+var target = forwardTarget(location.href);
+location.replace(target);
+</script>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+    box-sizing: border-box; background: #FFFFFF; color: #1D2340; font: 18px/1.5 system-ui, -apple-system, sans-serif; text-align: center; }
+  main { max-width: 420px; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+  h1 { margin: 0; font-size: 28px; }
+  p { margin: 0; color: #565C76; }
+  a { min-height: 52px; padding: 0 26px; border-radius: 999px; background: #1D2340; color: #FFFFFF; text-decoration: none;
+    font-weight: 600; display: inline-flex; align-items: center; }
+</style>
 </head>
 <body>
-<div id="app"></div>
-<script type="module" src="app.js?v=dev"></script>
+<main>
+  <h1>Word Path has moved</h1>
+  <p>It's now part of Learning Labs. Your progress comes with it.</p>
+  <a id="go" href="https://divyasusarla.github.io/learning-labs/word-path/">Open Word Path</a>
+</main>
+<script>document.getElementById('go').href = target;</script>
 </body>
 </html>
